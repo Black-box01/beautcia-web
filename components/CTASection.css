@@ -1,0 +1,232 @@
+/* CTA Section Styles */
+.cta-section {
+  position: relative;
+  padding: 96px 24px;
+  background: #111827;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .cta-section {
+    padding: 128px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-section {
+    padding: 128px 64px;
+  }
+}
+
+.cta-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  background: rgba(178, 139, 83, 0.07);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.cta-container {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  max-width: 896px;
+  text-align: center;
+}
+
+.cta-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cta-eyebrow-line {
+  width: 32px;
+  height: 2px;
+  background: #B28B53;
+}
+
+.cta-eyebrow-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #B28B53;
+}
+
+.cta-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .cta-title {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-title {
+    font-size: 48px;
+  }
+}
+
+.cta-description {
+  font-size: 16px;
+  font-weight: 500;
+  color: #9ca3af;
+  line-height: 1.6;
+  max-width: 672px;
+  margin: 0 auto 40px;
+}
+
+@media (min-width: 768px) {
+  .cta-description {
+    font-size: 18px;
+  }
+}
+
+.cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 512px;
+  margin: 0 auto 40px;
+}
+
+@media (min-width: 640px) {
+  .cta-form {
+    flex-direction: row;
+  }
+}
+
+.cta-input {
+  flex: 1;
+  padding: 16px 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.cta-input::placeholder {
+  color: #6b7280;
+}
+
+.cta-input:focus {
+  border-color: rgba(178, 139, 83, 0.5);
+}
+
+.cta-button {
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: #B28B53;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #D4A574;
+}
+
+.cta-trial-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 40px;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.cta-footer-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+  margin-top: 40px;
+  max-width: 512px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Social Buttons */
+.cta-social {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-social-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  margin: 0;
+}
+
+.cta-social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  transition: all 0.3s ease;
+}
+
+.cta-social-link:hover {
+  background: #B28B53;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Success message */
+.cta-success-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #10b981;
+  margin: -24px auto 24px;
+  text-align: center;
+}
+
+.cta-email-link {
+  color: #B28B53;
+  text-decoration: underline;
+}
+
+.cta-email-link:hover {
+  color: #D4A574;
+}

@@ -1,0 +1,117 @@
+/* Store Buttons Styles */
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Sizes */
+.store-button.sm {
+  padding: 10px 20px;
+  gap: 8px;
+}
+
+.store-button.md {
+  padding: 14px 28px;
+  gap: 12px;
+}
+
+.store-button.lg {
+  padding: 14px 28px;
+  gap: 10px;
+}
+
+/* Icon sizes */
+.store-button.sm svg {
+  width: 20px;
+  height: 20px;
+}
+
+.store-button.md svg {
+  width: 28px;
+  height: 28px;
+}
+
+.store-button.lg svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* Text sizes */
+.store-button.sm .store-button-label {
+  font-size: 9px;
+}
+
+.store-button.sm .store-button-name {
+  font-size: 14px;
+}
+
+.store-button.md .store-button-label {
+  font-size: 10px;
+}
+
+.store-button.md .store-button-name {
+  font-size: 16px;
+}
+
+.store-button.lg .store-button-label {
+  font-size: 11px;
+}
+
+.store-button.lg .store-button-name {
+  font-size: 18px;
+}
+
+.store-button-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-button-label {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.store-button-name {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Light variant - Google */
+.store-button.light.google {
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #e5e7eb;
+}
+
+/* Light variant - Apple */
+.store-button.light.apple {
+  background: #111827;
+  color: #ffffff;
+  border: none;
+}
+
+/* Dark variant - Google */
+.store-button.dark.google {
+  background: #ffffff;
+  color: #111827;
+  border: none;
+}
+
+/* Dark variant - Apple */
+.store-button.dark.apple {
+  background: #B28B53;
+  color: #ffffff;
+  border: none;
+}

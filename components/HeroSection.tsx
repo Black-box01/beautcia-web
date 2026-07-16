@@ -1,0 +1,88 @@
+"use client";
+
+import { HERO_FEATURES } from "@/data";
+import { StoreButtons } from "@/components/ui";
+import {
+  Sparkles,
+  Smartphone,
+  ShieldCheck,
+  LayoutDashboard,
+} from "lucide-react";
+import "./HeroSection.css";
+
+const ICON_MAP: Record<string, React.ReactNode> = {
+  easy: <Sparkles size={20} />,
+  platform: <Smartphone size={20} />,
+  secure: <ShieldCheck size={20} />,
+  responsive: <LayoutDashboard size={20} />,
+};
+
+export function HeroSection() {
+  return (
+    <section className="hero-section">
+      {/* Video Background */}
+      <video
+        className="hero-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="none"
+      >
+        <source src="/beautcia.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark Overlay */}
+      <div className="hero-overlay" />
+
+      {/* Content */}
+      <div className="hero-container">
+        {/* Centered Content */}
+        <div className="hero-content">
+          {/* Eyebrow */}
+          <div className="hero-eyebrow">
+            <div className="hero-eyebrow-line" />
+            <span className="hero-eyebrow-text">
+              Your Beauty Business, Simplified
+            </span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="hero-title">
+            Welcome to <span className="text-gradient">Beautcia</span>
+          </h1>
+
+          {/* Lead */}
+          <p className="hero-lead">
+            The ultimate app designed to empower beauty professionals to
+            connect with clients, manage appointments, and grow their
+            business — all from the palm of their hand.
+          </p>
+
+          {/* Subtitle */}
+          <p className="hero-subtitle">
+            For Stylists, Barbers, Nail Techs, Estheticians &amp; More
+          </p>
+
+          {/* Store Buttons */}
+          <StoreButtons size="lg" variant="dark" />
+        </div>
+
+        {/* Feature strip */}
+        <div className="hero-features">
+          {HERO_FEATURES.map((feature) => (
+            <div key={feature.id} className="hero-feature">
+              <div className="hero-feature-icon">
+                {ICON_MAP[feature.icon]}
+              </div>
+              <div>
+                <h3 className="hero-feature-title">{feature.title}</h3>
+                <p className="hero-feature-desc">{feature.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

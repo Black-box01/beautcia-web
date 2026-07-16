@@ -1,0 +1,10 @@
+export { Navbar } from "./Navbar";
+export { HeroSection } from "./HeroSection";
+export { WhyBeautciaSection } from "./WhyBeautciaSection";
+export { StatsSection } from "./StatsSection";
+export { FeaturesSection } from "./FeaturesSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { BlogSection } from "./BlogSection";
+export { CTASection } from "./CTASection";
+export { Footer } from "./Footer";
+export { ScrollToHash } from "./ScrollToHash";
