@@ -2,6 +2,7 @@
 
 import { FEATURES } from "@/data";
 import { useInView } from "@/lib/hooks/useInView";
+import Image from "next/image";
 import "./FeaturesSection.css";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -75,6 +76,39 @@ export function FeaturesSection() {
               <p className="feature-card-description">{feature.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* Feature visual banner */}
+        <div className="features-banner">
+          <div className="features-banner-images">
+            <div className="features-banner-img">
+              <Image
+                src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
+                alt="Beauty professional managing bookings"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="features-banner-img-el"
+              />
+            </div>
+            <div className="features-banner-img">
+              <Image
+                src="/beautcia2.jpeg"
+                alt="Beautcia content creator"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="features-banner-img-el"
+              />
+            </div>
+            <div className="features-banner-img">
+              <Image
+                src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80"
+                alt="Salon interior with modern equipment"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="features-banner-img-el"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

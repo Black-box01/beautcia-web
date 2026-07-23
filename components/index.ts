@@ -3,6 +3,7 @@ export { HeroSection } from "./HeroSection";
 export { WhyBeautciaSection } from "./WhyBeautciaSection";
 export { StatsSection } from "./StatsSection";
 export { FeaturesSection } from "./FeaturesSection";
+export { ShowcaseSection } from "./ShowcaseSection";
 export { TestimonialsSection } from "./TestimonialsSection";
 export { FAQSection } from "./FAQSection";
 export { BlogSection } from "./BlogSection";

@@ -48,6 +48,22 @@ export function CTASection() {
 
   return (
     <section className="cta-section">
+      {/* Background images */}
+      <div className="cta-bg-images">
+        <img
+          src="https://images.unsplash.com/photo-1522337360788-8b13dee7a31e?auto=format&fit=crop&w=600&q=60"
+          alt=""
+          className="cta-bg-img cta-bg-img-1"
+          aria-hidden="true"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=60"
+          alt=""
+          className="cta-bg-img cta-bg-img-2"
+          aria-hidden="true"
+        />
+      </div>
+
       {/* Subtle brand glow */}
       <div className="cta-glow" />
 

@@ -4,6 +4,7 @@ import {
   WhyBeautciaSection,
   StatsSection,
   FeaturesSection,
+  ShowcaseSection,
   TestimonialsSection,
   FAQSection,
   BlogSection,
@@ -22,6 +23,7 @@ export default function Home() {
         <WhyBeautciaSection />
         <StatsSection />
         <FeaturesSection />
+        <ShowcaseSection />
         <TestimonialsSection />
         <FAQSection />
         <BlogSection />

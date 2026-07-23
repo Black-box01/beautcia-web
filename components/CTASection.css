@@ -31,6 +31,41 @@
   pointer-events: none;
 }
 
+/* Background decorative images */
+.cta-bg-images {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cta-bg-img {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0.06;
+  filter: blur(2px);
+}
+
+@media (min-width: 768px) {
+  .cta-bg-img {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+.cta-bg-img-1 {
+  top: -80px;
+  left: -100px;
+}
+
+.cta-bg-img-2 {
+  bottom: -80px;
+  right: -100px;
+}
+
 .cta-container {
   position: relative;
   z-index: 10;

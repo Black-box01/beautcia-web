@@ -3,6 +3,7 @@
 import { WHY_FEATURES, HOW_IT_WORKS_STEPS } from "@/data";
 import { useInView } from "@/lib/hooks/useInView";
 import { Search, Calendar, History, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import "./WhyBeautciaSection.css";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -64,6 +65,40 @@ export function WhyBeautciaSection() {
                 <p className="why-card-description">{feature.description}</p>
               </div>
             ))}
+          </div>
+
+          {/* Visual showcase */}
+          <div className="why-images">
+            <div className="why-image-card why-image-card-large">
+              <Image
+                src="/beautcia3.jpeg"
+                alt="Beautcia"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="why-image-img"
+              />
+              <div className="why-image-overlay">
+                <span className="why-image-tag">Artists</span>
+              </div>
+            </div>
+            <div className="why-image-card">
+              <Image
+                src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?auto=format&fit=crop&w=800&q=80"
+                alt="Beauty professional using Beautcia"
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                className="why-image-img"
+              />
+            </div>
+            <div className="why-image-card">
+              <Image
+                src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+                alt="Stylist connecting with clients"
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                className="why-image-img"
+              />
+            </div>
           </div>
         </div>
       </div>
