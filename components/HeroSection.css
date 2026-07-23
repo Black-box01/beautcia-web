@@ -40,7 +40,7 @@
   margin: 0 auto;
   max-width: 1280px;
   width: 100%;
-  padding: 80px 64px 112px;
+  padding: 80px 64px 50px;
 }
 
 /* Centered Content */
@@ -73,7 +73,7 @@
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -89,7 +89,7 @@
 }
 
 .hero-lead {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.7;
@@ -106,7 +106,7 @@
 
 /* Feature strip */
 .hero-features {
-  margin-top: 80px;
+  margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 40px;
