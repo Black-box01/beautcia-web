@@ -5,6 +5,7 @@ import {
   StatsSection,
   FeaturesSection,
   TestimonialsSection,
+  FAQSection,
   BlogSection,
   CTASection,
   Footer,
@@ -22,6 +23,7 @@ export default function Home() {
         <StatsSection />
         <FeaturesSection />
         <TestimonialsSection />
+        <FAQSection />
         <BlogSection />
         <CTASection />
       </main>

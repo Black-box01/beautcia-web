@@ -1,8 +1,8 @@
 "use client";
 
-import { WHY_FEATURES } from "@/data";
+import { WHY_FEATURES, HOW_IT_WORKS_STEPS } from "@/data";
 import { useInView } from "@/lib/hooks/useInView";
-import { Search, Calendar, History } from "lucide-react";
+import { Search, Calendar, History, ArrowRight } from "lucide-react";
 import "./WhyBeautciaSection.css";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -26,13 +26,27 @@ export function WhyBeautciaSection() {
               <div className="why-eyebrow-line" />
             </div>
             <h2 className="why-title">
-              Your time is precious and your clients are your business
+              Booking = Payment. No DMs Required.
             </h2>
             <p className="why-description">
-              Beautcia gives you the tools to deliver a seamless experience
-              from booking to payment, so you can focus on what you do best –
-              making people look and feel amazing.
+              Get booked even while you&apos;re working or sleeping. Track all your appointments and payment history, and run your business better.
             </p>
+          </div>
+
+          {/* How It Works Flow */}
+          <div className="why-flow">
+            <div className="why-flow-steps">
+              {HOW_IT_WORKS_STEPS.map((step, i) => (
+                <div key={step.step} className="why-flow-step">
+                  <div className="why-flow-step-number">{step.step}</div>
+                  <h4 className="why-flow-step-title">{step.title}</h4>
+                  <p className="why-flow-step-desc">{step.description}</p>
+                  {i < HOW_IT_WORKS_STEPS.length - 1 && (
+                    <ArrowRight className="why-flow-arrow" size={20} />
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Feature cards */}

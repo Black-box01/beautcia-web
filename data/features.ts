@@ -1,4 +1,4 @@
-import { Feature } from "@/lib/types";
+import { Feature, Step } from "@/lib/types";
 
 // Hero feature strip
 export const HERO_FEATURES = [
@@ -50,6 +50,35 @@ export const WHY_FEATURES = [
     description:
       "Keep tabs on all your past and future appointments, preferred services, and notes for a consistent experience.",
     icon: "history",
+  },
+];
+
+// How It Works flow steps
+export const HOW_IT_WORKS_STEPS: Step[] = [
+  {
+    step: 1,
+    title: "Client Books",
+    description: "Your client finds you on the app and books your service.",
+  },
+  {
+    step: 2,
+    title: "Pays Deposit",
+    description: "Appointment is only confirmed once payment is made.",
+  },
+  {
+    step: 3,
+    title: "Auto-Reminder",
+    description: "Automatic reminders are sent to reduce no-shows.",
+  },
+  {
+    step: 4,
+    title: "You Render Service",
+    description: "Show up, do your thing, and deliver excellence.",
+  },
+  {
+    step: 5,
+    title: "You Get Paid",
+    description: "Your payment reflects on your dashboard after completion.",
   },
 ];
 

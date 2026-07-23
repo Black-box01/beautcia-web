@@ -15,6 +15,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Features", href: "#features" },
   { label: "Why Beautcia", href: "#why" },
   { label: "Stories", href: "#stories" },
+  { label: "FAQ", href: "#faq" },
   { label: "Blog", href: "#blog" },
 ];
 

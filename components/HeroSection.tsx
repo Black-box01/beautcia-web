@@ -49,19 +49,19 @@ export function HeroSection() {
 
           {/* Headline */}
           <h1 className="hero-title">
-            Welcome to <span className="text-gradient">Beautcia</span>
+            Get Paid Before the Customer <span className="text-gradient">Even Sits in Your Chair</span>
           </h1>
 
           {/* Lead */}
           <p className="hero-lead">
-            The ultimate app designed to empower beauty professionals to
-            connect with clients, manage appointments, and grow their
-            business — all from the palm of their hand.
+            Your clients aren't booking because they can still cancel without
+            consequence. Let's make sure every appointment is secure. Bookings
+            are only confirmed after payment — no DMs required.
           </p>
 
           {/* Subtitle */}
           <p className="hero-subtitle">
-            For Stylists, Barbers, Nail Techs, Estheticians &amp; More
+            For MUAs, Nail Techs, Hairstylists, Barbers, Tattoo Artists, Henna Artists, Estheticians, Aestheticians &amp; Wellness Professionals
           </p>
 
           {/* Store Buttons */}

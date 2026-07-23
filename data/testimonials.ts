@@ -3,74 +3,74 @@ import { Testimonial } from "@/lib/types";
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 1,
-    name: "Nelson Godwill",
+    name: "Nelson G.",
     role: "Client",
     avatar: "NG",
     rating: 4,
     quote:
-      "Beautcia helped me find a barber who really understands my style. Booking is so simple, and I love that I don't have to call or text every time I need a cut. Everything's just a tap away!",
+      "Found a barber on here who actually gets my fade. Used to always have to explain what I wanted, now I just book and show up. Way easier than going back and forth on WhatsApp.",
   },
   {
     id: 2,
-    name: "Elvis",
+    name: "Elvis O.",
     role: "Barber",
     avatar: "E",
     rating: 5,
     quote:
-      "This app is a game-changer for barbers like me. I've been able to reduce no-shows by over 80% and now have full control over my schedule. My regulars love how easy it is to rebook, and I'm getting more new clients every week!",
+      "The no-shows were killing me. Since I started using Beautcia, people actually pay to book so they're serious about showing up. My schedule is way more consistent now.",
   },
   {
     id: 3,
-    name: "Amara Johnson",
+    name: "Amara J.",
     role: "Nail Technician",
     avatar: "AJ",
     rating: 5,
     quote:
-      "Since joining Beautcia, my booking rate has doubled. Clients love being able to see my availability in real time and book instantly. The automated reminders alone saved me from so many missed appointments.",
+      "I was booking through Instagram DMs and it was a mess. Clients would ghost me after I sent my price list. Now they pay upfront and I just focus on doing nails.",
   },
   {
     id: 4,
-    name: "Keisha Williams",
+    name: "Keisha W.",
     role: "Hair Stylist",
     avatar: "KW",
-    rating: 5,
+    rating: 4,
     quote:
-      "I used to spend half my day on the phone scheduling clients. Beautcia gave me my time back. Now I focus on what I love — making people feel beautiful — while the app handles the rest.",
+      "Took me a minute to get used to it but now I can't imagine going back. I set my availability, clients book and pay, and I just do my thing. Simple.",
   },
   {
     id: 5,
-    name: "David Okonkwo",
+    name: "David O.",
     role: "Client",
     avatar: "DO",
     rating: 4,
     quote:
-      "As someone who's always busy, being able to book appointments at midnight or early morning is perfect. I found an amazing esthetician through the app and the whole experience has been seamless.",
+      "Booked a mobile barber at midnight for the next morning. Didn't have to call anyone or wait for a reply. Just picked a time and paid. Pretty convenient.",
   },
   {
     id: 6,
-    name: "Sofia Martinez",
+    name: "Sofia M.",
     role: "Esthetician",
     avatar: "SM",
     rating: 5,
     quote:
-      "Beautcia helped me build a real client base from scratch. The portfolio feature lets me showcase my work, and new clients can see exactly what I offer before they even book. It's like having a website and booking system in one.",
+      "What I like most is that new clients can see my work and reviews before booking. Saves me from having to explain everything every time. They already know what to expect.",
   },
   {
     id: 7,
-    name: "Marcus Thompson",
+    name: "Marcus T.",
     role: "Barber",
     avatar: "MT",
-    rating: 5,
+    rating: 4,
     quote:
-      "The online payment feature is incredible. No more awkward conversations about money — clients pay securely through the app, tips included. It's made my business feel so much more professional.",
+      "Payment stuff used to be awkward — especially with new clients. Now it's all handled in the app. They pay when they book, I get paid after the job. Clean.",
   },
   {
     id: 8,
-    name: "Jade Chen",
+    name: "Jade C.",
     role: "Client",
     avatar: "JC",
     rating: 4,
     quote:
-      "I love that I can see reviews from real clients before booking. It gives me confidence that I'm choosing someone skilled. The appointment reminders are also a lifesaver — I haven't missed a single booking since downloading.",
+      "I like that I can see when someone is actually available instead of texting back and forth. The reminders help too — I've only missed one appointment since I got the app.",
   },
 ];

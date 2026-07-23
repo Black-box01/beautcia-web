@@ -4,6 +4,7 @@ export { WhyBeautciaSection } from "./WhyBeautciaSection";
 export { StatsSection } from "./StatsSection";
 export { FeaturesSection } from "./FeaturesSection";
 export { TestimonialsSection } from "./TestimonialsSection";
+export { FAQSection } from "./FAQSection";
 export { BlogSection } from "./BlogSection";
 export { CTASection } from "./CTASection";
 export { Footer } from "./Footer";
