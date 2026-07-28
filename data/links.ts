@@ -17,6 +17,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Stories", href: "#stories" },
   { label: "FAQ", href: "#faq" },
   { label: "Blog", href: "#blog" },
+  { label: "About", href: "/about" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
@@ -43,8 +44,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const FOOTER_LINKS = {
-  company: [{ label: "About Us", href: "#" }],
-  support: [{ label: "Privacy Policy", href: "#" }],
+  company: [{ label: "About Us", href: "/about" }],
+  support: [{ label: "Privacy Policy", href: "/privacy-policy" }],
 };
 
 export const PREVIEW_IMAGES = [

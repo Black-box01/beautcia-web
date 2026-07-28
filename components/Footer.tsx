@@ -120,6 +120,9 @@ export function Footer() {
             &copy; {currentYear} Beautcia. All rights reserved.
           </p>
           <div className="footer-legal-links">
+            <a href="/about" className="footer-legal-link">
+              About Us
+            </a>
             <a href="/privacy-policy" className="footer-legal-link">
               Privacy Policy
             </a>

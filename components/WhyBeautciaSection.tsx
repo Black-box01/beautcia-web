@@ -71,14 +71,14 @@ export function WhyBeautciaSection() {
           <div className="why-images">
             <div className="why-image-card why-image-card-large">
               <Image
-                src="/beautcia3.jpeg"
+                src="https://res.cloudinary.com/dawrwdnvn/image/upload/v1785246630/shared_mmxzey.jpg"
                 alt="Beautcia"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="why-image-img"
               />
               <div className="why-image-overlay">
-                <span className="why-image-tag">Artists</span>
+                <span className="why-image-tag">Services I shared</span>
               </div>
             </div>
             <div className="why-image-card">
@@ -92,7 +92,7 @@ export function WhyBeautciaSection() {
             </div>
             <div className="why-image-card">
               <Image
-                src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
                 alt="Stylist connecting with clients"
                 fill
                 sizes="(max-width: 768px) 100vw, 25vw"

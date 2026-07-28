@@ -19,7 +19,13 @@ export function Navbar() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
-    
+
+    if (!href.startsWith("#")) {
+      // Regular page link (e.g. /about)
+      router.push(href);
+      return;
+    }
+
     if (pathname === "/") {
       // Already on homepage, just scroll to section
       const element = document.querySelector(href);

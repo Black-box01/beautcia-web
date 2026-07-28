@@ -61,4 +61,28 @@ export const FAQS: FAQ[] = [
     answer:
       "All disputes are handled by the Beautcia support team. If anything goes wrong with a booking or payment, our team steps in to make sure both the client and the professional are treated fairly.",
   },
+  {
+    id: 11,
+    question: "Does Beautcia work for freelance makeup artists, or only salons?",
+    answer:
+      "Beautcia is built for both — independent professionals working solo and larger salon teams managing multiple bookings a day.",
+  },
+  {
+    id: 12,
+    question: "How does deposit payment work on Beautcia?",
+    answer:
+      "When customers book a particular service, payment is made to validate the appointment. The beautician however receives payment upon the completion of the service — this is to secure the customer's well-being and promote trust.",
+  },
+  {
+    id: 13,
+    question: "Is Beautcia available on Android and iOS?",
+    answer:
+      "Yes, the Beautcia app is available on the App Store and Play Store.",
+  },
+  {
+    id: 14,
+    question: "Does Beautcia work across Nigeria?",
+    answer:
+      "Yes, it works across the nation and anywhere else in the world.",
+  },
 ];
