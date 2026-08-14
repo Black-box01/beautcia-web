@@ -1,21 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { BLOG_POSTS } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
+import type { BlogPost } from "@/lib/types";
 import "./blog.css";
 
-export function BlogSearch() {
+export function BlogSearch({ posts }: { posts: BlogPost[] }) {
   const [query, setQuery] = useState("");
 
   const filteredPosts = query.trim()
-    ? BLOG_POSTS.filter(
+    ? posts.filter(
         (post) =>
           post.title.toLowerCase().includes(query.toLowerCase()) ||
           post.summary.toLowerCase().includes(query.toLowerCase())
       )
-    : BLOG_POSTS;
+    : posts;
 
   return (
     <>
@@ -67,7 +67,7 @@ export function BlogSearch() {
       {filteredPosts.length > 0 ? (
         <div className="blog-page-grid">
           {filteredPosts.map((post, index) => {
-            const originalIndex = BLOG_POSTS.indexOf(post);
+            const originalIndex = posts.indexOf(post);
             return (
               <Link
                 key={post.id}

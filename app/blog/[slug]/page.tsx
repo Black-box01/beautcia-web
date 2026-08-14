@@ -1,3 +1,4 @@
+import { fetchBlogPostBySlug, fetchBlogPosts } from "@/lib/cms";
 import { BLOG_POSTS } from "@/data";
 import { Navbar, Footer } from "@/components";
 import Image from "next/image";
@@ -5,13 +6,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../blog.css";
 
-export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
-}
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = await fetchBlogPostBySlug(slug);
   if (!post) return { title: "Blog Not Found" };
   return {
     title: `${post.title} - Beautcia Blog`,
@@ -21,14 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = await fetchBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  // Get related posts (exclude current, take 3)
-  const relatedPosts = BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3);
+  // Get all posts for related posts section
+  const allPosts = await fetchBlogPosts();
+  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <>
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p className="blog-detail-summary">{post.summary}</p>
 
           {/* Hero Image - only for first 5 posts */}
-          {BLOG_POSTS.indexOf(post) < 5 && (
+          {allPosts.findIndex((p) => p.slug === slug) < 5 && allPosts.findIndex((p) => p.slug === slug) >= 0 && (
             <div className="blog-detail-image-wrapper">
               <Image
                 src={post.image}
@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h2 className="blog-detail-related-title">More Articles</h2>
           <div className="blog-detail-related-grid">
             {relatedPosts.map((related) => {
-              const relatedIndex = BLOG_POSTS.indexOf(related);
+              const relatedIndex = allPosts.findIndex((p) => p.slug === related.slug);
               return (
                 <Link
                   key={related.id}

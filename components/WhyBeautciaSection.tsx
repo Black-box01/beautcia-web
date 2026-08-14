@@ -1,10 +1,21 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { WHY_FEATURES, HOW_IT_WORKS_STEPS } from "@/data";
+import { fetchSiteContentClient, getSettingValue } from "@/lib/cms";
+import type { SiteContentGrouped } from "@/lib/cms";
+import type { Step } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
 import { Search, Calendar, History, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import "./WhyBeautciaSection.css";
+
+interface WhyFeature {
+  id: number;
+  title: string;
+  description: string;
+  icon: string;
+}
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   search: <Search size={24} />,
@@ -12,8 +23,46 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   history: <History size={24} />,
 };
 
+function mapContentItemsToFeatures(items: { data: Record<string, any>; isActive: boolean; order: number }[]): WhyFeature[] {
+  return items
+    .filter((i) => i.isActive)
+    .sort((a, b) => a.order - b.order)
+    .map((item, i) => ({
+      id: i + 1,
+      title: item.data.title ?? "",
+      description: item.data.description ?? "",
+      icon: item.data.icon ?? "search",
+    }));
+}
+
+function mapContentItemsToSteps(items: { data: Record<string, any>; isActive: boolean; order: number }[]): Step[] {
+  return items
+    .filter((i) => i.isActive)
+    .sort((a, b) => a.order - b.order)
+    .map((item) => ({
+      step: item.data.step ?? 1,
+      title: item.data.title ?? "",
+      description: item.data.description ?? "",
+    }));
+}
+
 export function WhyBeautciaSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
+  const [whyFeatures, setWhyFeatures] = useState<WhyFeature[]>(WHY_FEATURES);
+  const [howItWorks, setHowItWorks] = useState<Step[]>(HOW_IT_WORKS_STEPS);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const whyItems = content.contentItems["why_features"];
+      if (whyItems && whyItems.length > 0) {
+        setWhyFeatures(mapContentItemsToFeatures(whyItems));
+      }
+      const stepsItems = content.contentItems["how_it_works"];
+      if (stepsItems && stepsItems.length > 0) {
+        setHowItWorks(mapContentItemsToSteps(stepsItems));
+      }
+    });
+  }, []);
 
   return (
     <section id="why" className="why-section">
@@ -37,12 +86,12 @@ export function WhyBeautciaSection() {
           {/* How It Works Flow */}
           <div className="why-flow">
             <div className="why-flow-steps">
-              {HOW_IT_WORKS_STEPS.map((step, i) => (
+              {howItWorks.map((step, i) => (
                 <div key={step.step} className="why-flow-step">
                   <div className="why-flow-step-number">{step.step}</div>
                   <h4 className="why-flow-step-title">{step.title}</h4>
                   <p className="why-flow-step-desc">{step.description}</p>
-                  {i < HOW_IT_WORKS_STEPS.length - 1 && (
+                  {i < howItWorks.length - 1 && (
                     <ArrowRight className="why-flow-arrow" size={20} />
                   )}
                 </div>
@@ -52,7 +101,7 @@ export function WhyBeautciaSection() {
 
           {/* Feature cards */}
           <div className="why-grid">
-            {WHY_FEATURES.map((feature, i) => (
+            {whyFeatures.map((feature, i) => (
               <div
                 key={feature.id}
                 className={`why-card ${isInView ? "visible" : ""}`}

@@ -1,6 +1,9 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { BLOG_POSTS } from "@/data";
+import { fetchBlogPosts } from "@/lib/cms";
+import type { BlogPost } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,9 +11,16 @@ import "./BlogSection.css";
 
 export function BlogSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
+  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
+
+  useEffect(() => {
+    fetchBlogPosts(3).then((data) => {
+      if (data.length > 0) setPosts(data);
+    });
+  }, []);
 
   // Show only first 3 posts on homepage
-  const displayPosts = BLOG_POSTS.slice(0, 3);
+  const displayPosts = posts.slice(0, 3);
 
   return (
     <section id="blog" className="blog-section">

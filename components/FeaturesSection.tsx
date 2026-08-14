@@ -1,9 +1,18 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { FEATURES } from "@/data";
+import { fetchSiteContentClient } from "@/lib/cms";
 import { useInView } from "@/lib/hooks/useInView";
 import Image from "next/image";
 import "./FeaturesSection.css";
+
+interface FeatureItem {
+  id: number;
+  title: string;
+  description: string;
+  icon: string;
+}
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   calendar: (
@@ -41,6 +50,25 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 
 export function FeaturesSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
+  const [features, setFeatures] = useState<FeatureItem[]>(FEATURES);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const items = content.contentItems["features"];
+      if (items && items.length > 0) {
+        const mapped = items
+          .filter((i: any) => i.isActive)
+          .sort((a: any, b: any) => a.order - b.order)
+          .map((item: any, i: number) => ({
+            id: i + 1,
+            title: item.data.title ?? "",
+            description: item.data.description ?? "",
+            icon: item.data.icon ?? "calendar",
+          }));
+        setFeatures(mapped);
+      }
+    });
+  }, []);
 
   return (
     <section id="features" className="features-section">
@@ -63,7 +91,7 @@ export function FeaturesSection() {
 
         {/* Feature grid */}
         <div className="features-grid">
-          {FEATURES.map((feature, i) => (
+          {features.map((feature, i) => (
             <div
               key={feature.id}
               className={`feature-card ${isInView ? "visible" : ""}`}

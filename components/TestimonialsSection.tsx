@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { TESTIMONIALS } from "@/data";
+import { fetchTestimonialsClient } from "@/lib/cms";
+import type { Testimonial } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./TestimonialsSection.css";
@@ -13,9 +15,16 @@ export function TestimonialsSection() {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const autoScrollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(TESTIMONIALS);
+
+  useEffect(() => {
+    fetchTestimonialsClient().then((data) => {
+      if (data.length > 0) setTestimonials(data);
+    });
+  }, []);
 
   // Duplicate testimonials for infinite scroll effect
-  const duplicatedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS];
+  const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   const updateScrollButtons = useCallback(() => {
     const el = scrollRef.current;

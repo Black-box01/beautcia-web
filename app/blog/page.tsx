@@ -1,6 +1,8 @@
 import { Navbar } from "@/components";
 import { Footer } from "@/components";
 import { BlogSearch } from "./BlogSearch";
+import { fetchBlogPosts } from "@/lib/cms";
+import { BLOG_POSTS } from "@/data";
 import "./blog.css";
 
 export const metadata = {
@@ -9,7 +11,9 @@ export const metadata = {
     "Beauty business tips, industry insights, and guides for professionals and clients. Stay informed with the latest from Beautcia.",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await fetchBlogPosts();
+
   return (
     <>
       <Navbar />
@@ -30,7 +34,7 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <BlogSearch />
+        <BlogSearch posts={posts} />
       </main>
       <Footer />
     </>

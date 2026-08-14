@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FAQS } from "@/data";
+import { fetchFAQsClient } from "@/lib/cms";
+import type { FAQ } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
 import { ChevronDown } from "lucide-react";
 import "./FAQSection.css";
@@ -9,6 +11,13 @@ import "./FAQSection.css";
 export function FAQSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
   const [openId, setOpenId] = useState<number | null>(null);
+  const [faqs, setFaqs] = useState<FAQ[]>(FAQS);
+
+  useEffect(() => {
+    fetchFAQsClient().then((data) => {
+      if (data.length > 0) setFaqs(data);
+    });
+  }, []);
 
   const toggle = (id: number) => {
     setOpenId(openId === id ? null : id);
@@ -33,7 +42,7 @@ export function FAQSection() {
 
         {/* Accordion */}
         <div className={`faq-list ${isInView ? "visible" : ""}`}>
-          {FAQS.map((faq) => {
+          {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
               <div

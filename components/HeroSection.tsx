@@ -1,6 +1,9 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { HERO_FEATURES } from "@/data";
+import { fetchSiteContentClient, getHeroFeatures } from "@/lib/cms";
+import type { HeroFeature } from "@/lib/cms";
 import { StoreButtons } from "@/components/ui";
 import {
   Sparkles,
@@ -18,6 +21,14 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 };
 
 export function HeroSection() {
+  const [features, setFeatures] = useState<HeroFeature[]>(HERO_FEATURES);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const mapped = getHeroFeatures(content.contentItems);
+      if (mapped.length > 0) setFeatures(mapped);
+    });
+  }, []);
   return (
     <section className="hero-section">
       {/* Video Background */}
@@ -70,7 +81,7 @@ export function HeroSection() {
 
         {/* Feature strip */}
         <div className="hero-features">
-          {HERO_FEATURES.map((feature) => (
+          {features.map((feature) => (
             <div key={feature.id} className="hero-feature">
               <div className="hero-feature-icon">
                 {ICON_MAP[feature.icon]}
