@@ -53,7 +53,7 @@ export function WhyBeautciaSection() {
 
   useEffect(() => {
     fetchSiteContentClient().then((content) => {
-      const whyItems = content.contentItems["why_features"];
+      const whyItems = content.contentItems["features"];
       if (whyItems && whyItems.length > 0) {
         setWhyFeatures(mapContentItemsToFeatures(whyItems));
       }

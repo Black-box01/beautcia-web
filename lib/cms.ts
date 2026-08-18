@@ -232,7 +232,7 @@ export interface HeroFeature {
 export function getHeroFeatures(
   contentItems: Record<string, ContentItem[]>
 ): HeroFeature[] {
-  const items = contentItems["hero_features"];
+  const items = contentItems["features"];
   if (!items || items.length === 0) return HERO_FEATURES;
   return items
     .filter((item) => item.isActive)

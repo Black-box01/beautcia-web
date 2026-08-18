@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { StoreButtons } from "@/components/ui";
 import { SOCIAL_LINKS } from "@/data";
+import { captureLead } from "@/lib/tracking";
 import "./CTASection.css";
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
@@ -35,6 +36,9 @@ export function CTASection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+
+    // Capture lead for marketing follow-up
+    captureLead(email);
 
     const subject = encodeURIComponent("New Sign-Up from Beautcia Website");
     const body = encodeURIComponent(
@@ -93,7 +97,7 @@ export function CTASection() {
             className="cta-input"
             required
           />
-          <button type="submit" className="cta-button">
+          <button type="submit" className="cta-button" data-track="cta_get_started">
             {submitted ? "Opening Email..." : "Get Started"}
           </button>
         </form>

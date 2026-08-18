@@ -19,6 +19,7 @@ export function StoreButtons({ size = "md", className, variant = "light" }: Stor
             href={btn.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-track={isGoogle ? 'download_google' : 'download_apple'}
             className={`store-button ${size} ${variant} ${isGoogle ? "google" : "apple"}`}
           >
             {isGoogle ? (
