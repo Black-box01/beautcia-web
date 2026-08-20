@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Script from "next/script";
+import TrackingProvider from "@/components/TrackingProvider";
+import EmailPopup from "@/components/EmailPopup";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -79,7 +81,10 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className="h-full">{children}</body>
+      <body className="h-full">
+        <TrackingProvider>{children}</TrackingProvider>
+        <EmailPopup />
+      </body>
 
       {/* Third-party analytics scripts — deferred until page is idle */}
       <Script id="meta-pixel" strategy="lazyOnload">

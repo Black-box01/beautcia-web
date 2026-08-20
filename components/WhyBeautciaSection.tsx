@@ -6,7 +6,22 @@ import { fetchSiteContentClient, getSettingValue } from "@/lib/cms";
 import type { SiteContentGrouped } from "@/lib/cms";
 import type { Step } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
-import { Search, Calendar, History, ArrowRight } from "lucide-react";
+import {
+  Scissors, Sparkles, Heart, Star, Crown, Gem, Flower2, Sun,
+  Calendar, CalendarCheck, Clock, Timer, AlarmClock,
+  CreditCard, DollarSign, Wallet, Banknote, ShieldCheck, BadgeDollarSign,
+  Smartphone, Monitor, Laptop, Tablet,
+  Users, UserCheck, UserPlus, HandHeart, MessageCircle, MessageSquare,
+  Search, MapPin, Compass, Navigation, Globe,
+  Award, Trophy, ThumbsUp, BadgeCheck, Shield,
+  TrendingUp, BarChart3, Target, Briefcase, Store, LineChart,
+  Phone, Mail, Send, Bell, BellRing,
+  Camera, Image as ImageIcon, Video, Palette,
+  Settings, Zap, Lock, Unlock, Eye, CheckCircle,
+  Layout, LayoutDashboard, Grid3X3, Layers,
+  ArrowRight, Check, Menu, Home, Bookmark, BookmarkCheck,
+  Brush, Paintbrush, SprayCan, History,
+} from "lucide-react";
 import Image from "next/image";
 import "./WhyBeautciaSection.css";
 
@@ -18,9 +33,59 @@ interface WhyFeature {
 }
 
 const ICON_MAP: Record<string, React.ReactNode> = {
-  search: <Search size={24} />,
-  calendar: <Calendar size={24} />,
-  history: <History size={24} />,
+  // Beauty & Personal Care
+  scissors: <Scissors size={24} />, sparkles: <Sparkles size={24} />,
+  heart: <Heart size={24} />, star: <Star size={24} />,
+  crown: <Crown size={24} />, gem: <Gem size={24} />,
+  flower: <Flower2 size={24} />, sun: <Sun size={24} />,
+  brush: <Brush size={24} />, paintbrush: <Paintbrush size={24} />,
+  spray: <SprayCan size={24} />,
+  // Booking & Scheduling
+  calendar: <Calendar size={24} />, 'calendar-check': <CalendarCheck size={24} />,
+  clock: <Clock size={24} />, timer: <Timer size={24} />,
+  alarm: <AlarmClock size={24} />, history: <History size={24} />,
+  // Payment & Money
+  'credit-card': <CreditCard size={24} />, dollar: <DollarSign size={24} />,
+  wallet: <Wallet size={24} />, banknote: <Banknote size={24} />,
+  'shield-check': <ShieldCheck size={24} />, 'badge-dollar': <BadgeDollarSign size={24} />,
+  // Devices & Platform
+  smartphone: <Smartphone size={24} />, monitor: <Monitor size={24} />,
+  laptop: <Laptop size={24} />, tablet: <Tablet size={24} />,
+  // People & Social
+  users: <Users size={24} />, 'user-check': <UserCheck size={24} />,
+  'user-plus': <UserPlus size={24} />, 'hand-heart': <HandHeart size={24} />,
+  message: <MessageCircle size={24} />, 'message-circle': <MessageCircle size={24} />,
+  'message-square': <MessageSquare size={24} />,
+  // Navigation & Search
+  search: <Search size={24} />, map: <MapPin size={24} />, 'map-pin': <MapPin size={24} />,
+  compass: <Compass size={24} />, navigation: <Navigation size={24} />,
+  globe: <Globe size={24} />,
+  // Quality & Trust
+  award: <Award size={24} />, trophy: <Trophy size={24} />,
+  'thumbs-up': <ThumbsUp size={24} />, 'badge-check': <BadgeCheck size={24} />,
+  shield: <Shield size={24} />,
+  // Business & Growth
+  'trending-up': <TrendingUp size={24} />, 'bar-chart': <BarChart3 size={24} />,
+  target: <Target size={24} />, briefcase: <Briefcase size={24} />,
+  store: <Store size={24} />, 'line-chart': <LineChart size={24} />,
+  // Communication
+  phone: <Phone size={24} />, mail: <Mail size={24} />,
+  send: <Send size={24} />, bell: <Bell size={24} />,
+  'bell-ring': <BellRing size={24} />,
+  // Media & Content
+  camera: <Camera size={24} />, image: <ImageIcon size={24} />,
+  video: <Video size={24} />, palette: <Palette size={24} />,
+  // Settings & Features
+  settings: <Settings size={24} />, zap: <Zap size={24} />,
+  lock: <Lock size={24} />, unlock: <Unlock size={24} />,
+  eye: <Eye size={24} />, 'check-circle': <CheckCircle size={24} />,
+  // Layout & Design
+  layout: <Layout size={24} />, dashboard: <LayoutDashboard size={24} />,
+  grid: <Grid3X3 size={24} />, layers: <Layers size={24} />,
+  // Misc
+  'arrow-right': <ArrowRight size={24} />, check: <Check size={24} />,
+  home: <Home size={24} />, bookmark: <Bookmark size={24} />,
+  'bookmark-check': <BookmarkCheck size={24} />, menu: <Menu size={24} />,
 };
 
 function mapContentItemsToFeatures(items: { data: Record<string, any>; isActive: boolean; order: number }[]): WhyFeature[] {
@@ -40,20 +105,62 @@ function mapContentItemsToSteps(items: { data: Record<string, any>; isActive: bo
     .filter((i) => i.isActive)
     .sort((a, b) => a.order - b.order)
     .map((item) => ({
-      step: item.data.step ?? 1,
+      step: item.data.stepNumber ?? item.data.step ?? 1,
       title: item.data.title ?? "",
       description: item.data.description ?? "",
     }));
+}
+
+const WHY_DEFAULTS = {
+  title: 'Booking = Payment. No DMs Required.',
+  description: 'Get booked even while you\'re working or sleeping. Track all your appointments and payment history, and run your business better.',
+};
+
+const DEFAULT_IMAGES = [
+  { imageUrl: 'https://res.cloudinary.com/dawrwdnvn/image/upload/v1785246630/shared_mmxzey.jpg', alt: 'Beautcia', tag: 'Services I shared' },
+  { imageUrl: 'https://images.unsplash.com/photo-1455849318743-b2233052fcff?auto=format&fit=crop&w=800&q=80', alt: 'Beauty professional using Beautcia', tag: '' },
+  { imageUrl: 'https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80', alt: 'Stylist connecting with clients', tag: '' },
+];
+
+interface WhyImage {
+  imageUrl: string;
+  alt: string;
+  tag: string;
 }
 
 export function WhyBeautciaSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
   const [whyFeatures, setWhyFeatures] = useState<WhyFeature[]>(WHY_FEATURES);
   const [howItWorks, setHowItWorks] = useState<Step[]>(HOW_IT_WORKS_STEPS);
+  const [header, setHeader] = useState(WHY_DEFAULTS);
+  const [images, setImages] = useState<WhyImage[]>(DEFAULT_IMAGES);
 
   useEffect(() => {
     fetchSiteContentClient().then((content) => {
-      const whyItems = content.contentItems["features"];
+      // Why Beautcia header settings
+      const title = getSettingValue(content.settings, 'why_beautcia', 'title');
+      const description = getSettingValue(content.settings, 'why_beautcia', 'description');
+      if (title || description) {
+        setHeader({
+          title: title || WHY_DEFAULTS.title,
+          description: description || WHY_DEFAULTS.description,
+        });
+      }
+      // Why images
+      const whyImgItems = content.contentItems['why_images'];
+      if (whyImgItems && whyImgItems.length > 0) {
+        const mapped = whyImgItems
+          .filter((i: any) => i.isActive)
+          .sort((a: any, b: any) => a.order - b.order)
+          .map((item: any) => ({
+            imageUrl: item.data.imageUrl ?? '',
+            alt: item.data.alt ?? '',
+            tag: item.data.tag ?? '',
+          }));
+        if (mapped.length > 0) setImages(mapped);
+      }
+      // Features content items
+      const whyItems = content.contentItems['features'];
       if (whyItems && whyItems.length > 0) {
         setWhyFeatures(mapContentItemsToFeatures(whyItems));
       }
@@ -76,10 +183,10 @@ export function WhyBeautciaSection() {
               <div className="why-eyebrow-line" />
             </div>
             <h2 className="why-title">
-              Booking = Payment. No DMs Required.
+              {header.title}
             </h2>
             <p className="why-description">
-              Get booked even while you&apos;re working or sleeping. Track all your appointments and payment history, and run your business better.
+              {header.description}
             </p>
           </div>
 
@@ -87,7 +194,7 @@ export function WhyBeautciaSection() {
           <div className="why-flow">
             <div className="why-flow-steps">
               {howItWorks.map((step, i) => (
-                <div key={step.step} className="why-flow-step">
+                <div key={`step-${i}`} className="why-flow-step">
                   <div className="why-flow-step-number">{step.step}</div>
                   <h4 className="why-flow-step-title">{step.title}</h4>
                   <p className="why-flow-step-desc">{step.description}</p>
@@ -100,7 +207,7 @@ export function WhyBeautciaSection() {
           </div>
 
           {/* Feature cards */}
-          <div className="why-grid">
+          {/* <div className="why-grid">
             {whyFeatures.map((feature, i) => (
               <div
                 key={feature.id}
@@ -114,40 +221,26 @@ export function WhyBeautciaSection() {
                 <p className="why-card-description">{feature.description}</p>
               </div>
             ))}
-          </div>
+          </div> */}
 
           {/* Visual showcase */}
           <div className="why-images">
-            <div className="why-image-card why-image-card-large">
-              <Image
-                src="https://res.cloudinary.com/dawrwdnvn/image/upload/v1785246630/shared_mmxzey.jpg"
-                alt="Beautcia"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="why-image-img"
-              />
-              <div className="why-image-overlay">
-                <span className="why-image-tag">Services I shared</span>
+            {images.map((img, i) => (
+              <div key={i} className={`why-image-card${i === 0 ? ' why-image-card-large' : ''}`}>
+                <Image
+                  src={img.imageUrl}
+                  alt={img.alt}
+                  fill
+                  sizes={i === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 25vw"}
+                  className="why-image-img"
+                />
+                {img.tag && (
+                  <div className="why-image-overlay">
+                    <span className="why-image-tag">{img.tag}</span>
+                  </div>
+                )}
               </div>
-            </div>
-            <div className="why-image-card">
-              <Image
-                src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?auto=format&fit=crop&w=800&q=80"
-                alt="Beauty professional using Beautcia"
-                fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="why-image-img"
-              />
-            </div>
-            <div className="why-image-card">
-              <Image
-                src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
-                alt="Stylist connecting with clients"
-                fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="why-image-img"
-              />
-            </div>
+            ))}
           </div>
         </div>
       </div>

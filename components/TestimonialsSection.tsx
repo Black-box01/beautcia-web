@@ -6,6 +6,7 @@ import { fetchTestimonialsClient } from "@/lib/cms";
 import type { Testimonial } from "@/lib/types";
 import { useInView } from "@/lib/hooks/useInView";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import "./TestimonialsSection.css";
 
 export function TestimonialsSection() {
@@ -22,9 +23,6 @@ export function TestimonialsSection() {
       if (data.length > 0) setTestimonials(data);
     });
   }, []);
-
-  // Duplicate testimonials for infinite scroll effect
-  const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   const updateScrollButtons = useCallback(() => {
     const el = scrollRef.current;
@@ -112,8 +110,8 @@ export function TestimonialsSection() {
 
           {/* Scrollable Track */}
           <div className="testimonials-track" ref={scrollRef}>
-            {duplicatedTestimonials.map((testimonial, i) => (
-              <div key={`${testimonial.id}-${i}`} className="testimonial-card">
+            {testimonials.map((testimonial) => (
+              <div key={testimonial.id} className="testimonial-card">
                 {/* Stars */}
                 <div className="testimonial-stars">
                   {Array.from({ length: 5 }).map((_, j) => (
@@ -139,7 +137,17 @@ export function TestimonialsSection() {
                 {/* Author */}
                 <div className="testimonial-author">
                   <div className="testimonial-avatar">
-                    {testimonial.avatar}
+                    {testimonial.avatar && (testimonial.avatar.startsWith('http') || testimonial.avatar.startsWith('/')) ? (
+                      <Image
+                        src={testimonial.avatar}
+                        alt={testimonial.name}
+                        width={48}
+                        height={48}
+                        className="testimonial-avatar-image"
+                      />
+                    ) : (
+                      testimonial.avatar
+                    )}
                   </div>
                   <div>
                     <h4 className="testimonial-name">{testimonial.name}</h4>

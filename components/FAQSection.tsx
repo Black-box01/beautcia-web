@@ -10,7 +10,7 @@ import "./FAQSection.css";
 
 export function FAQSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openId, setOpenId] = useState<string | number | null>(null);
   const [faqs, setFaqs] = useState<FAQ[]>(FAQS);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function FAQSection() {
     });
   }, []);
 
-  const toggle = (id: number) => {
+  const toggle = (id: string | number) => {
     setOpenId(openId === id ? null : id);
   };
 

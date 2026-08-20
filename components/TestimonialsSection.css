@@ -214,6 +214,13 @@
   font-size: 13px;
   font-weight: 700;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.testimonial-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .testimonial-name {
@@ -479,6 +486,7 @@
   color: white;
   font-size: 14px;
   font-weight: 700;
+  overflow: hidden;
 }
 
 .testimonial-name {

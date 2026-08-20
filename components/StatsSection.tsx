@@ -2,9 +2,17 @@
 
 import { useState, useEffect } from "react";
 import { useInView } from "@/lib/hooks/useInView";
+import { fetchSiteContentClient } from "@/lib/cms";
 import "./StatsSection.css";
 
-const STATS = [
+interface StatItem {
+  value: number;
+  suffix: string;
+  label: string;
+  decimals?: number;
+}
+
+const DEFAULT_STATS: StatItem[] = [
   { value: 3253, suffix: "+", label: "Downloads" },
   { value: 2534, suffix: "+", label: "Active Users" },
   { value: 4.8, suffix: "", label: "App Rating", decimals: 1 },
@@ -72,12 +80,38 @@ function StatItem({ value, suffix, label, decimals, delay, isVisible }: {
 
 export function StatsSection() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
+  const [stats, setStats] = useState<StatItem[]>(DEFAULT_STATS);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const items = content.contentItems['stats'];
+      if (items && items.length > 0) {
+        const mapped = items
+          .filter((i: any) => i.isActive)
+          .sort((a: any, b: any) => a.order - b.order)
+          .map((item: any) => {
+            const rawVal = String(item.data.value ?? '0');
+            // Strip non-numeric characters except decimal point and minus
+            const cleanedVal = rawVal.replace(/[^0-9.\-]/g, '');
+            const numVal = parseFloat(cleanedVal);
+            const hasDecimal = cleanedVal.includes('.') && cleanedVal.split('.')[1]?.length > 0;
+            return {
+              value: isNaN(numVal) ? 0 : numVal,
+              suffix: item.data.suffix ?? '',
+              label: item.data.label ?? '',
+              decimals: hasDecimal ? cleanedVal.split('.')[1].length : 0,
+            };
+          });
+        if (mapped.length > 0) setStats(mapped);
+      }
+    });
+  }, []);
 
   return (
     <section className="stats-section">
       <div ref={ref} className={`stats-container ${isInView ? "visible" : ""}`}>
         <div className="stats-grid">
-          {STATS.map((stat, i) => (
+          {stats.map((stat, i) => (
             <StatItem
               key={stat.label}
               value={stat.value}

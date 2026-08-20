@@ -60,20 +60,23 @@ function detectDevice(): { deviceType: string; browser: string; os: string } {
 async function apiPost(endpoint: string, body: Record<string, any>): Promise<void> {
   try {
     const url = `${API_URL}/visitor-analytics/${endpoint}`;
-    if (navigator.sendBeacon) {
-      // Use sendBeacon for reliability during page unload
-      const blob = new Blob([JSON.stringify(body)], { type: 'application/json' });
-      navigator.sendBeacon(url, blob);
-    } else {
-      await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        keepalive: true,
-      });
-    }
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
   } catch {
     // Silently fail — tracking should never break the app
+  }
+}
+
+function apiBeacon(endpoint: string, body: Record<string, any>): void {
+  try {
+    const url = `${API_URL}/visitor-analytics/${endpoint}`;
+    const blob = new Blob([JSON.stringify(body)], { type: 'application/json' });
+    navigator.sendBeacon(url, blob);
+  } catch {
+    // Silently fail
   }
 }
 
@@ -129,9 +132,9 @@ export function initTracking(): void {
     }
   });
 
-  // Track before unload
+  // Track before unload — use sendBeacon for reliability during page exit
   window.addEventListener('beforeunload', () => {
-    apiPost('event', {
+    apiBeacon('event', {
       siteId: SITE_ID,
       sessionId: sid,
       eventType: 'page_exit',

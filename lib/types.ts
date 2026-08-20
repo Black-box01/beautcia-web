@@ -1,5 +1,5 @@
 export interface Testimonial {
-  id: number;
+  id: string | number;
   name: string;
   role: string;
   avatar: string;
@@ -16,7 +16,7 @@ export interface Feature {
 }
 
 export interface FAQ {
-  id: number;
+  id: string | number;
   question: string;
   answer: string;
 }
@@ -50,7 +50,7 @@ export interface TeamMember {
 }
 
 export interface BlogPost {
-  id: number;
+  id: string | number;
   slug: string;
   image: string;
   date: string;

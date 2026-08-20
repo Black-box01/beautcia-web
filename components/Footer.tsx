@@ -1,7 +1,27 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { SOCIAL_LINKS } from "@/data";
+import { fetchSiteContentClient, getSettingValue } from "@/lib/cms";
 import "./Footer.css";
+
+interface SocialLink {
+  label: string;
+  href: string;
+  icon: string;
+}
+
+const DEFAULT_FOOTER = {
+  aboutText: 'Your beauty business, simplified. Connect with clients, manage appointments, and grow your business — all from the palm of your hand.',
+  copyrightText: 'Beautcia',
+  devCreditName: 'Black-Box Tech',
+  devCreditUrl: 'https://blackboxtech.online',
+  devCreditEmail: 'info@blackboxtech.online',
+  devCreditPhone1: '+2348050205349',
+  devCreditPhone2: '+2349024787192',
+};
+
+const DEFAULT_SOCIAL: Record<string, string> = {};
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   facebook: (
@@ -28,6 +48,59 @@ const SOCIAL_ICONS: Record<string, React.ReactNode> = {
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [socialLinks, setSocialLinks] = useState<SocialLink[]>(SOCIAL_LINKS);
+  const [footer, setFooter] = useState(DEFAULT_FOOTER);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      // Footer settings
+      const aboutText = getSettingValue(content.settings, 'footer', 'aboutText');
+      const copyrightText = getSettingValue(content.settings, 'footer', 'copyrightText');
+      const devCreditName = getSettingValue(content.settings, 'footer', 'devCreditName');
+      const devCreditUrl = getSettingValue(content.settings, 'footer', 'devCreditUrl');
+      const devCreditEmail = getSettingValue(content.settings, 'footer', 'devCreditEmail');
+      const devCreditPhone1 = getSettingValue(content.settings, 'footer', 'devCreditPhone1');
+      const devCreditPhone2 = getSettingValue(content.settings, 'footer', 'devCreditPhone2');
+      setFooter({
+        aboutText: aboutText || DEFAULT_FOOTER.aboutText,
+        copyrightText: copyrightText || DEFAULT_FOOTER.copyrightText,
+        devCreditName: devCreditName || DEFAULT_FOOTER.devCreditName,
+        devCreditUrl: devCreditUrl || DEFAULT_FOOTER.devCreditUrl,
+        devCreditEmail: devCreditEmail || DEFAULT_FOOTER.devCreditEmail,
+        devCreditPhone1: devCreditPhone1 || DEFAULT_FOOTER.devCreditPhone1,
+        devCreditPhone2: devCreditPhone2 || DEFAULT_FOOTER.devCreditPhone2,
+      });
+
+      // Social links
+      const socialSettings = content.settings['social'] || [];
+      if (socialSettings.length > 0) {
+        const socialMap: Record<string, string> = {};
+        for (const s of socialSettings) {
+          socialMap[s.key] = s.value || '';
+        }
+        
+        // Build social links from CMS, using defaults as fallback
+        const links: SocialLink[] = [];
+        const platforms = [
+          { key: 'facebookUrl', label: 'Facebook', icon: 'facebook' },
+          { key: 'instagramUrl', label: 'Instagram', icon: 'instagram' },
+          { key: 'xUrl', label: 'X', icon: 'x' },
+          { key: 'tiktokUrl', label: 'TikTok', icon: 'tiktok' },
+        ];
+        
+        for (const platform of platforms) {
+          const cmsUrl = socialMap[platform.key];
+          const defaultLink = SOCIAL_LINKS.find(l => l.icon === platform.icon);
+          const href = cmsUrl || defaultLink?.href || '';
+          if (href) {
+            links.push({ label: platform.label, href, icon: platform.icon });
+          }
+        }
+        
+        if (links.length > 0) setSocialLinks(links);
+      }
+    });
+  }, []);
 
   return (
     <footer className="footer">
@@ -42,13 +115,15 @@ export function Footer() {
                 className="footer-logo"
               />
               <span className="footer-brand-name">
-                Beaut<span className="footer-brand-highlight">cia</span>
+                {footer.copyrightText.includes('Beautcia') ? (
+                  <>Beaut<span className="footer-brand-highlight">cia</span></>
+                ) : (
+                  footer.copyrightText
+                )}
               </span>
             </div>
             <p className="footer-description">
-              Your beauty business, simplified. Connect with clients, manage
-              appointments, and grow your business — all from the palm of your
-              hand.
+              {footer.aboutText}
             </p>
           </div>
 
@@ -56,7 +131,7 @@ export function Footer() {
           <div className="footer-social">
             <h3 className="footer-heading">Follow Us</h3>
             <div className="footer-social-links">
-              {SOCIAL_LINKS.map((social) => (
+              {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
@@ -117,7 +192,7 @@ export function Footer() {
         {/* Divider */}
         <div className="footer-divider">
           <p className="footer-copyright">
-            &copy; {currentYear} Beautcia. All rights reserved.
+            &copy; {currentYear} {footer.copyrightText}. All rights reserved.
           </p>
           <div className="footer-legal-links">
             <a href="/about" className="footer-legal-link">
@@ -130,6 +205,36 @@ export function Footer() {
               Terms of Service
             </a>
           </div>
+        </div>
+
+        {/* Developer Credit */}
+        <div style={{ textAlign: 'center', padding: '16px 0 8px' }}>
+          <p style={{ fontSize: '0.95rem', color: '#fff', fontWeight: 500, margin: 0 }}>
+            Designed and Developed by{' '}
+            <a href={footer.devCreditUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline', fontWeight: 600 }}>
+              {footer.devCreditName}
+            </a>
+            {' | '}
+            <a href={footer.devCreditUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline', fontWeight: 600 }}>
+              {footer.devCreditUrl.replace('https://', '')}
+            </a>
+            {' | '}
+            <a href={`mailto:${footer.devCreditEmail}?subject=${encodeURIComponent('Inquiry from Beautcia')}&body=${encodeURIComponent(`Hello ${footer.devCreditName},
+
+We are reaching out regarding a project. We would love to discuss how you can help us.
+
+Thank you.`)}`} style={{ color: '#fff', textDecoration: 'underline', fontWeight: 600 }}>
+              {footer.devCreditEmail}
+            </a>
+            {' | '}
+            <a href={`tel:${footer.devCreditPhone1}`} style={{ color: '#fff', textDecoration: 'underline', fontWeight: 600 }}>
+              {footer.devCreditPhone1}
+            </a>
+            {', '}
+            <a href={`tel:${footer.devCreditPhone2}`} style={{ color: '#fff', textDecoration: 'underline', fontWeight: 600 }}>
+              {footer.devCreditPhone2}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

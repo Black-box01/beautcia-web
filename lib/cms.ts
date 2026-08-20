@@ -41,7 +41,7 @@ function mapBlogPost(post: ApiBlogPost): BlogPost {
   }
 
   return {
-    id: typeof post.id === "string" ? parseInt(post.id, 10) || 0 : post.id,
+    id: post.id,
     slug: post.slug,
     image: post.image || "/carousel/1.png",
     date,
@@ -91,7 +91,7 @@ export interface ApiTestimonial {
 
 function mapTestimonial(t: ApiTestimonial): Testimonial {
   return {
-    id: typeof t.id === "string" ? parseInt(t.id, 10) || 0 : t.id,
+    id: t.id,
     name: t.name,
     role: t.role,
     avatar: t.avatar || t.name.charAt(0),
@@ -132,7 +132,7 @@ export interface ApiFAQ {
 
 function mapFAQ(f: ApiFAQ): FAQ {
   return {
-    id: typeof f.id === "string" ? parseInt(f.id, 10) || 0 : f.id,
+    id: f.id,
     question: f.question,
     answer: f.answer,
   };
