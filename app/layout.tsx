@@ -12,6 +12,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.beautcia.com"),
   title: "Beautcia - The Digital Infrastructure for Beauty Services",
   description:
     "Discover, book, and experience premium beauty services at your fingertips. Connect with top-rated professionals, manage appointments seamlessly, and grow your beauty business effortlessly.",
@@ -28,20 +29,32 @@ export const metadata: Metadata = {
   creator: "Beautcia",
   publisher: "Beautcia",
   robots: "index, follow",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Beautcia - The Digital Infrastructure for Beauty Services",
     description:
       "Discover, book, and experience premium beauty services at your fingertips.",
-    url: "https://beautcia.com",
+    url: "https://www.beautcia.com",
     siteName: "Beautcia",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Beautcia - The Digital Infrastructure for Beauty Services",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Beautcia - The Digital Infrastructure for Beauty Services",
     description:
       "Discover, book, and experience premium beauty services at your fingertips.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -61,7 +74,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="theme-color" content="#B28B53" />
-        <link rel="canonical" href="https://beautcia.com" />
 
         {/* DNS Prefetch for external domains */}
         <link rel="dns-prefetch" href="https://connect.facebook.net" />

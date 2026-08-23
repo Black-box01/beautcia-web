@@ -5,6 +5,8 @@ import { Navbar, Footer } from "@/components";
 import Link from "next/link";
 import Image from "next/image";
 import { fetchSiteContentClient, getSettingValue } from "@/lib/cms";
+import { JsonLd } from "@/lib/seo/JsonLd";
+import { organizationSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import "./about.css";
 
 interface AboutImage {
@@ -83,6 +85,15 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          organizationSchema(),
+          breadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "About", url: "/about" },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="about-page">
         <div className="about-container">

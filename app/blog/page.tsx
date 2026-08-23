@@ -3,6 +3,8 @@ import { Footer } from "@/components";
 import { BlogSearch } from "./BlogSearch";
 import { fetchBlogPosts } from "@/lib/cms";
 import { BLOG_POSTS } from "@/data";
+import { JsonLd } from "@/lib/seo/JsonLd";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import "./blog.css";
 
 export const metadata = {
@@ -16,6 +18,24 @@ export default async function BlogPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Blog", url: "/blog" },
+          ]),
+          ...posts.map((post) =>
+            articleSchema({
+              title: post.title,
+              summary: post.summary,
+              image: post.image,
+              author: post.author,
+              date: post.date,
+              slug: post.slug,
+            })
+          ),
+        ]}
+      />
       <Navbar />
       <main className="blog-page">
         {/* Hero */}

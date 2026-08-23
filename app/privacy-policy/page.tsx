@@ -1,5 +1,7 @@
 import { Navbar, Footer } from "@/components";
 import Link from "next/link";
+import { JsonLd } from "@/lib/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
 import "../legal/legal.css";
 
 export const metadata = {
@@ -10,6 +12,12 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Privacy Policy", url: "/privacy-policy" },
+        ])}
+      />
       <Navbar />
       <main className="legal-page">
         <div className="legal-container">

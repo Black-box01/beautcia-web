@@ -4,6 +4,8 @@ import { Navbar, Footer } from "@/components";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/lib/seo/JsonLd";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import "../blog.css";
 
 export const revalidate = 60;
@@ -15,6 +17,30 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${post.title} - Beautcia Blog`,
     description: post.summary,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
+    openGraph: {
+      title: `${post.title} - Beautcia Blog`,
+      description: post.summary,
+      type: "article",
+      publishedTime: post.date,
+      authors: [post.author],
+      images: [
+        {
+          url: post.image,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} - Beautcia Blog`,
+      description: post.summary,
+      images: [post.image],
+    },
   };
 }
 
@@ -32,6 +58,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd
+        data={[
+          articleSchema({
+            title: post.title,
+            summary: post.summary,
+            image: post.image,
+            author: post.author,
+            date: post.date,
+            slug,
+          }),
+          breadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Blog", url: "/blog" },
+            { name: post.title, url: `/blog/${slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="blog-detail-page">
         {/* Back link */}
