@@ -5,6 +5,9 @@ import TrackingProvider from "@/components/TrackingProvider";
 import EmailPopup from "@/components/EmailPopup";
 import "./globals.css";
 
+const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "2145501376280698";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -88,8 +91,9 @@ export default function RootLayout({
           <img
             height="1"
             width="1"
+            alt=""
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=2145501376280698&ev=PageView&noscript=1"
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
           />
         </noscript>
       </head>
@@ -99,7 +103,7 @@ export default function RootLayout({
       </body>
 
       {/* Third-party analytics scripts — deferred until page is idle */}
-      <Script id="meta-pixel" strategy="lazyOnload">
+      <Script id="meta-pixel" strategy="afterInteractive">
         {`
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -109,7 +113,7 @@ export default function RootLayout({
           t.src=v;s=b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '2145501376280698');
+          fbq('init', '${META_PIXEL_ID}');
           fbq('track', 'PageView');
         `}
       </Script>
