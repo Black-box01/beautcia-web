@@ -78,6 +78,9 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#B28B53" />
 
+        {/* Google Search Console verification */}
+        <meta name="google-site-verification" content="SzVu89HQSBH9TKRzvZjLKdeMkSZYw5TOirPoELar0GA" />
+
         {/* DNS Prefetch for external domains */}
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://analytics.tiktok.com" />
