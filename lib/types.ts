@@ -58,4 +58,8 @@ export interface BlogPost {
   summary: string;
   author: string;
   content: string[];
+  blocks?: any[];
+  seoMeta?: any;
+  categories?: any[];
+  tags?: any[];
 }
