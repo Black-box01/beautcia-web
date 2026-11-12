@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { StoreButtons } from "@/components/ui";
 import { SOCIAL_LINKS } from "@/data";
+import { fetchSiteContentClient, getSettingValue } from "@/lib/cms";
 import { captureLead } from "@/lib/tracking";
 import "./CTASection.css";
 
@@ -32,6 +33,46 @@ const SOCIAL_ICONS: Record<string, React.ReactNode> = {
 export function CTASection() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [cta, setCta] = useState({
+    kicker: "Join Us",
+    title: "Join the Beautcia Movement",
+    description:
+      "Thousands of beauty professionals are growing their business with Beautcia. Are you ready to level up?",
+  });
+  const [socialLinks, setSocialLinks] = useState(SOCIAL_LINKS);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const kicker = getSettingValue(content.settings, "cta", "kicker");
+      const title = getSettingValue(content.settings, "cta", "title");
+      const subtitle = getSettingValue(content.settings, "cta", "subtitle");
+      setCta({
+        kicker: kicker || "Join Us",
+        title: title || "Join the Beautcia Movement",
+        description:
+          subtitle ||
+          "Thousands of beauty professionals are growing their business with Beautcia. Are you ready to level up?",
+      });
+
+      const socialSettings = content.settings["social"] || [];
+      if (socialSettings.length > 0) {
+        const map: Record<string, string> = {};
+        for (const s of socialSettings) map[s.key] = s.value || "";
+        const keyByIcon: Record<string, string> = {
+          facebook: "facebookUrl",
+          instagram: "instagramUrl",
+          x: "xUrl",
+          tiktok: "tiktokUrl",
+        };
+        setSocialLinks(
+          SOCIAL_LINKS.map((s) => {
+            const url = map[keyByIcon[s.icon]];
+            return url ? { ...s, href: url } : s;
+          })
+        );
+      }
+    });
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,17 +115,16 @@ export function CTASection() {
       <div className="cta-container">
         <div className="cta-eyebrow">
           <div className="cta-eyebrow-line" />
-          <span className="cta-eyebrow-text">Join Us</span>
+          <span className="cta-eyebrow-text">{cta.kicker}</span>
           <div className="cta-eyebrow-line" />
         </div>
 
         <h2 className="cta-title">
-          Join the Beautcia Movement
+          {cta.title}
         </h2>
 
         <p className="cta-description">
-          Thousands of beauty professionals are growing their business with
-          Beautcia. Are you ready to level up?
+          {cta.description}
         </p>
 
         {/* Email input */}
@@ -127,7 +167,7 @@ export function CTASection() {
         <div className="cta-social">
           <p className="cta-social-label">Follow Us</p>
           <div className="cta-social-links">
-            {SOCIAL_LINKS.map((social) => (
+            {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
