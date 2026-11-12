@@ -13,6 +13,9 @@ export interface ApiBlogPost {
   content: string;
   blocks?: any[];
   seoMeta?: any;
+  design?: any;
+  categories?: any[];
+  tags?: any[];
   image: string | null;
   author: string;
   status: string;
@@ -51,20 +54,21 @@ function mapBlogPost(post: ApiBlogPost): BlogPost {
     paragraphs = post.content.split("\n\n").filter(Boolean);
   }
 
-  return {
-    id: post.id,
-    slug: post.slug,
-    image: post.image || "/carousel/1.png",
-    date,
-    title: post.title,
-    summary: post.summary,
-    author: post.author || "Beautcia",
-    content: paragraphs,
-    blocks: blocks.length > 0 ? blocks : undefined,
-    seoMeta: post.seoMeta || undefined,
-    categories: post.categories || undefined,
-    tags: post.tags || undefined,
-  };
+    return {
+      id: post.id,
+      slug: post.slug,
+      image: post.image || "/carousel/1.png",
+      date,
+      title: post.title,
+      summary: post.summary,
+      author: post.author || "Beautcia",
+      content: paragraphs,
+      blocks: blocks.length > 0 ? blocks : undefined,
+      seoMeta: post.seoMeta || undefined,
+      design: post.design || undefined,
+      categories: post.categories || undefined,
+      tags: post.tags || undefined,
+    };
 }
 
 /** Fetch published blog posts (server component – uses ISR cache). */

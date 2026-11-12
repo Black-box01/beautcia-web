@@ -60,6 +60,7 @@ export interface BlogPost {
   content: string[];
   blocks?: any[];
   seoMeta?: any;
+  design?: any;
   categories?: any[];
   tags?: any[];
 }
