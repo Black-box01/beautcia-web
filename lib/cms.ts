@@ -71,7 +71,6 @@ function mapBlogPost(post: ApiBlogPost): BlogPost {
 export async function fetchBlogPosts(limit?: number): Promise<BlogPost[]> {
   const posts = await apiGet<ApiBlogPost[]>("/blog", {
     siteId: SITE_ID,
-    status: "published",
   });
 
   if (!posts || posts.length === 0) return BLOG_POSTS;
