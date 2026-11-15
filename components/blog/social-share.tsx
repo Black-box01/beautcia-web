@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 interface SocialShareProps {
   title: string;
   url: string;
@@ -29,7 +31,22 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+const LinkIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
 export function SocialShare({ title, url }: SocialShareProps) {
+  const [copied, setCopied] = useState(false);
+
   const shareUrls = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
     twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
@@ -37,24 +54,56 @@ export function SocialShare({ title, url }: SocialShareProps) {
     whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
   };
 
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const btn =
-    'inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2';
+    'inline-flex h-11 w-11 items-center justify-center rounded-full text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   return (
-    <div className="flex items-center gap-3 pt-6 border-t border-gray-200">
-      <span className="text-sm font-semibold text-gray-600">Share:</span>
-      <a href={shareUrls.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className={`${btn} bg-[#1877F2] focus:ring-[#1877F2]`}>
-        <FacebookIcon />
-      </a>
-      <a href={shareUrls.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className={`${btn} bg-black focus:ring-black`}>
-        <XIcon />
-      </a>
-      <a href={shareUrls.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className={`${btn} bg-[#0A66C2] focus:ring-[#0A66C2]`}>
-        <LinkedInIcon />
-      </a>
-      <a href={shareUrls.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className={`${btn} bg-[#25D366] focus:ring-[#25D366]`}>
-        <WhatsAppIcon />
-      </a>
-    </div>
+    <section className="mt-10 rounded-2xl border border-[#e9dfd3] bg-gradient-to-br from-[#fcfaf7] to-[#f6efe6] p-5 sm:p-6" aria-label="Share this article">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B28B53]">Spread the word</p>
+          <h3 className="mt-1 text-lg font-semibold text-gray-900">Share this article</h3>
+          <p className="text-sm text-gray-600">Help others discover this post.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a href={shareUrls.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className={`${btn} bg-[#1877F2] focus:ring-[#1877F2]`}>
+            <FacebookIcon />
+          </a>
+          <a href={shareUrls.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className={`${btn} bg-black focus:ring-black`}>
+            <XIcon />
+          </a>
+          <a href={shareUrls.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className={`${btn} bg-[#0A66C2] focus:ring-[#0A66C2]`}>
+            <LinkedInIcon />
+          </a>
+          <a href={shareUrls.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className={`${btn} bg-[#25D366] focus:ring-[#25D366]`}>
+            <WhatsAppIcon />
+          </a>
+          <button
+            type="button"
+            onClick={copyLink}
+            aria-label={copied ? 'Link copied' : 'Copy link'}
+            title={copied ? 'Link copied' : 'Copy link'}
+            className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+              copied
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 focus:ring-emerald-500'
+                : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 focus:ring-[#B28B53]'
+            }`}
+          >
+            {copied ? <CheckIcon /> : <LinkIcon />}
+            <span>{copied ? 'Copied' : 'Copy link'}</span>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }
