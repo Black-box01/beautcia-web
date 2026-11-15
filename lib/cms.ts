@@ -1,5 +1,5 @@
 import { apiGet, apiGetClient, SITE_ID } from "./api";
-import { TESTIMONIALS, FAQS, BLOG_POSTS, HERO_FEATURES } from "@/data";
+import { TESTIMONIALS, FAQS, HERO_FEATURES } from "@/data";
 import type { Testimonial, FAQ, BlogPost } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -71,13 +71,13 @@ function mapBlogPost(post: ApiBlogPost): BlogPost {
     };
 }
 
-/** Fetch published blog posts (server component – uses ISR cache). */
+/** Fetch blog posts for the current site (server component, ISR cache). */
 export async function fetchBlogPosts(limit?: number): Promise<BlogPost[]> {
   const posts = await apiGet<ApiBlogPost[]>("/blog", {
     siteId: SITE_ID,
   });
 
-  if (!posts || posts.length === 0) return BLOG_POSTS;
+  if (!posts) return [];
 
   const mapped = posts.map(mapBlogPost);
   return limit ? mapped.slice(0, limit) : mapped;
@@ -88,10 +88,7 @@ export async function fetchBlogPostBySlug(
   slug: string
 ): Promise<BlogPost | null> {
   const post = await apiGet<ApiBlogPost>(`/blog/by-slug/${slug}`);
-  if (!post) {
-    // Fallback: look in hardcoded data
-    return BLOG_POSTS.find((p) => p.slug === slug) ?? null;
-  }
+  if (!post) return null;
   return mapBlogPost(post);
 }
 

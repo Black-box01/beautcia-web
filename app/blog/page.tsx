@@ -2,7 +2,6 @@ import { Navbar } from "@/components";
 import { Footer } from "@/components";
 import { BlogSearch } from "./BlogSearch";
 import { fetchBlogPosts } from "@/lib/cms";
-import { BLOG_POSTS } from "@/data";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import "./blog.css";
