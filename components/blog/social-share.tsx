@@ -5,27 +5,27 @@ interface SocialShareProps {
   url: string;
 }
 
-const facebookIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-9 9H4v-3h2.5v-2h2v2h2.5v3zm5-6v4h-3v-4h3z" />
+const FacebookIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
   </svg>
 );
 
-const twitterIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24-1.635-7.034-6.878-3.492-2.87 7.443-2.117-5.31h-2.917z" />
+const XIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
   </svg>
 );
 
-const linkedinIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.697-1.85 3.377-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065c0-1.156.905-2.063 2.063-2.063 1.156 0 2.063.907 2.063 2.063 0 1.156-.907 2.063-2.063 2.063zm4.672 11.327v-5.572c0-.668-.033-1.222-.53-1.853-.508-.572-1.544-.582-2.677-.582-1.892 0-2.818 1.489-2.818 3.437v5.667H5.417v-6.696c0-.424-.092-.846-.309-1.222a2.57 2.57 0 0 1-.91-.909c-.41-.508-.604-1.16-.593-1.784a3 3 0 0 1-.015-.711q0-.386.017-.772c.032-.527.194-.975.503-1.408q.415-.768 1.04-1.43 1.289-1.104 2.917-1.104 2.894 0 2.917 1.424.024.194.047.403.047.625 0 .22-.009.43-.014.641-.015.641-.004.807-.004 1.515.033 2.938-.063 5.235-.171 4.977-.309z" />
+const LinkedInIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
   </svg>
 );
 
-const whatsappIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M20.1 3.3C9.1 3.3 4.8 7.2 4.8 16.3c0 2.9.7 5.7 2.1 8 .5.4 1.1.8 1.7 1.1 1.1.2 2.3.1 3.4-.1 1.1-.2 2.1-.4 3.1-.8 1-.4 1.8-1 2.5-.2 1-.5 1.5-1 1.5-1q1-.5 1.5-1q.3-.2.6-.6c.1-.1.1-.3.1-.5q0-.2-.1-.4q-.2-.5-.7-1-.2-.2-.4-.3q-.3-.1-.5-.2-.5-.3-.8-.5-1-.6-1-1.2l-.1-.3q0-.3.1-.6t.2-.6q.1-.2.3-.3q.1-.2.3-.4q.2-.3.4-.5q.1-.2.3-.5q0-.2.1-.4q.1-.1.1-.2t0-.3c0-.4-.1-.9-.1-1.3-.1-.2-.1-.5-.3-.7-.1-.3-.2-.7-.4-.9-.2-.3-.4-.5-.4-.8-.1-.4-.2-.9-.2-1.4v-2.5c0-1 .1-2 .3-2.9 0-.4-.1-.8-.2-1.2-.2-.6-.4-1.1-.7-1.6-.3-.7-.4-1.3-.8-2-.1-.2-.3-.5-.3-.7q0-.2-.1-.3-.1-.5-.2-.8-.4-1.5-.4-3-.1-.5-.2-1-.2-1.5v-.8c0-2.7 1.9-4.9 4.5-4.9 2.5 0 4.6 1.7 4.9 4.2 0 .5-.1 1-.1 1.5z" />
+const WhatsAppIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
   </svg>
 );
 
@@ -37,20 +37,23 @@ export function SocialShare({ title, url }: SocialShareProps) {
     whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
   };
 
+  const btn =
+    'inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2';
+
   return (
-    <div className="flex items-center gap-2 pt-6 border-t border-gray-200">
-      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Share:</span>
-      <a href={shareUrls.facebook} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors" title="Share on Facebook">
-        {facebookIcon}
+    <div className="flex items-center gap-3 pt-6 border-t border-gray-200">
+      <span className="text-sm font-semibold text-gray-600">Share:</span>
+      <a href={shareUrls.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className={`${btn} bg-[#1877F2] focus:ring-[#1877F2]`}>
+        <FacebookIcon />
       </a>
-      <a href={shareUrls.twitter} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#1DA1F2] text-white hover:bg-[#0d8bd3] transition-colors" title="Share on X (Twitter)">
-        {twitterIcon}
+      <a href={shareUrls.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className={`${btn} bg-black focus:ring-black`}>
+        <XIcon />
       </a>
-      <a href={shareUrls.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#0A66C2] text-white hover:bg-[#004494] transition-colors" title="Share on LinkedIn">
-        {linkedinIcon}
+      <a href={shareUrls.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className={`${btn} bg-[#0A66C2] focus:ring-[#0A66C2]`}>
+        <LinkedInIcon />
       </a>
-      <a href={shareUrls.whatsapp} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#25D366] text-white hover:bg-[#1ebe5d] transition-colors" title="Share on WhatsApp">
-        {whatsappIcon}
+      <a href={shareUrls.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className={`${btn} bg-[#25D366] focus:ring-[#25D366]`}>
+        <WhatsAppIcon />
       </a>
     </div>
   );

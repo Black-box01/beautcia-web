@@ -59,6 +59,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://beautcia.com').replace(/\/$/, '');
+  const shareUrl = `${siteUrl}/blog/${slug}`;
+
   const allPosts = await fetchBlogPosts();
   const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
@@ -122,7 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           )}
 
-          <SocialShare title={post.title} url={`${typeof window !== 'undefined' ? window.location.origin : ''}/blog/${slug}`} />
+          <SocialShare title={post.title} url={shareUrl} />
         </article>
 
         <section className="blog-detail-related">
