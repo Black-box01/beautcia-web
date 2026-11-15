@@ -7,7 +7,7 @@ interface SocialShareProps {
   url: string;
 }
 
-const iconClass = 'h-5 w-5';
+const iconClass = 'h-4 w-4';
 
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={iconClass} aria-hidden="true">
@@ -68,7 +68,7 @@ export function SocialShare({ title, url }: SocialShareProps) {
   };
 
   const iconBtn =
-    'group inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#B28B53]/25 bg-white text-[#7a623b] shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B28B53] hover:bg-[#B28B53] hover:text-white hover:shadow-[0_8px_20px_rgba(178,139,83,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28B53]/50 focus-visible:ring-offset-2';
+    'group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B28B53]/30 bg-[#FBF7F1] text-[#795825] shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#795825] hover:bg-[#795825] hover:text-white hover:shadow-[0_6px_16px_rgba(121,88,37,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28B53]/50 focus-visible:ring-offset-2';
 
   return (
     <section
@@ -86,7 +86,7 @@ export function SocialShare({ title, url }: SocialShareProps) {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {links.map((link) => (
               <a
                 key={link.name}
@@ -102,21 +102,21 @@ export function SocialShare({ title, url }: SocialShareProps) {
             ))}
           </div>
 
-          <div className="hidden h-10 w-px bg-[#B28B53]/20 sm:block" aria-hidden="true" />
+          <div className="hidden h-8 w-px bg-[#B28B53]/20 sm:block" aria-hidden="true" />
 
           <button
             type="button"
             onClick={copyLink}
             aria-label={copied ? 'Link copied' : 'Copy link'}
             title={copied ? 'Link copied' : 'Copy link'}
-            className={`inline-flex h-12 items-center justify-center gap-2.5 rounded-xl px-5 text-sm font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:min-w-[148px] ${
+            className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
               copied
-                ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:shadow-[0_8px_20px_rgba(16,185,129,0.18)] focus-visible:ring-emerald-500/40'
-                : 'border border-[#B28B53] bg-[#B28B53] text-white hover:border-[#9A7540] hover:bg-[#9A7540] hover:shadow-[0_10px_24px_rgba(178,139,83,0.32)] focus-visible:ring-[#B28B53]/50'
+                ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:shadow-[0_6px_16px_rgba(16,185,129,0.16)] focus-visible:ring-emerald-500/40'
+                : 'border border-[#795825] bg-[#795825] text-white hover:border-[#5f451d] hover:bg-[#5f451d] hover:shadow-[0_8px_18px_rgba(121,88,37,0.28)] focus-visible:ring-[#B28B53]/50'
             }`}
           >
             {copied ? <CheckIcon /> : <LinkIcon />}
-            <span>{copied ? 'Link copied' : 'Copy link'}</span>
+            <span>{copied ? 'Copied' : 'Copy link'}</span>
           </button>
         </div>
       </div>
