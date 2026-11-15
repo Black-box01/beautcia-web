@@ -114,6 +114,16 @@ export async function fetchBlogPostBySlug(
   return mapBlogPost(post);
 }
 
+/** Client-side fetch for blog posts (uses browser fetch, no static fallback). */
+export async function fetchBlogPostsClient(limit?: number): Promise<BlogPost[]> {
+  const posts = await apiGetClient<ApiBlogPost[]>("/blog", {
+    siteId: SITE_ID,
+  });
+  if (!posts) return [];
+  const mapped = posts.map(mapBlogPost);
+  return limit ? mapped.slice(0, limit) : mapped;
+}
+
 // ---------------------------------------------------------------------------
 // Testimonials
 // ---------------------------------------------------------------------------
@@ -137,23 +147,23 @@ function mapTestimonial(t: ApiTestimonial): Testimonial {
   };
 }
 
-/** Fetch active testimonials (client component – no cache). */
+/** Fetch active testimonials (client component - CMS first, static fallback on failure). */
 export async function fetchTestimonialsClient(): Promise<Testimonial[]> {
   const data = await apiGetClient<ApiTestimonial[]>("/testimonials", {
     siteId: SITE_ID,
     active: "true",
   });
-  if (!data || data.length === 0) return TESTIMONIALS;
+  if (!data) return TESTIMONIALS;
   return data.map(mapTestimonial);
 }
 
-/** Fetch active testimonials (server component – uses ISR cache). */
+/** Fetch active testimonials (server component - CMS first, static fallback on failure). */
 export async function fetchTestimonials(): Promise<Testimonial[]> {
   const data = await apiGet<ApiTestimonial[]>("/testimonials", {
     siteId: SITE_ID,
     active: "true",
   });
-  if (!data || data.length === 0) return TESTIMONIALS;
+  if (!data) return TESTIMONIALS;
   return data.map(mapTestimonial);
 }
 
@@ -175,17 +185,17 @@ function mapFAQ(f: ApiFAQ): FAQ {
   };
 }
 
-/** Fetch FAQs (client component – no cache). */
+/** Fetch FAQs (client component - CMS first, static fallback on failure). */
 export async function fetchFAQsClient(): Promise<FAQ[]> {
   const data = await apiGetClient<ApiFAQ[]>("/faqs", { siteId: SITE_ID });
-  if (!data || data.length === 0) return FAQS;
+  if (!data) return FAQS;
   return data.map(mapFAQ);
 }
 
-/** Fetch FAQs (server component – uses ISR cache). */
+/** Fetch FAQs (server component - CMS first, static fallback on failure). */
 export async function fetchFAQs(): Promise<FAQ[]> {
   const data = await apiGet<ApiFAQ[]>("/faqs", { siteId: SITE_ID });
-  if (!data || data.length === 0) return FAQS;
+  if (!data) return FAQS;
   return data.map(mapFAQ);
 }
 
@@ -215,7 +225,7 @@ export interface SiteContentGrouped {
   contentItems: Record<string, ContentItem[]>;
 }
 
-/** Fetch all site content grouped (server component – uses ISR cache). */
+/** Fetch all site content grouped (server component - uses ISR cache). */
 export async function fetchSiteContent(): Promise<SiteContentGrouped> {
   const data = await apiGet<SiteContentGrouped>("/site-content", {
     siteId: SITE_ID,
