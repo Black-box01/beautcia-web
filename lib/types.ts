@@ -51,12 +51,17 @@ export interface TeamMember {
 
 export interface BlogPost {
   id: string | number;
+  siteId?: string;
   slug: string;
   image: string;
   date: string;
   title: string;
   summary: string;
   author: string;
+  status?: string;
+  publishedAt?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
   content: string[];
   blocks?: any[];
   seoMeta?: any;

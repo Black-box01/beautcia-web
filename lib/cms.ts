@@ -7,10 +7,11 @@ import type { Testimonial, FAQ, BlogPost } from "./types";
 // ---------------------------------------------------------------------------
 export interface ApiBlogPost {
   id: string;
+  siteId?: string;
   slug: string;
   title: string;
   summary: string;
-  content: string;
+  content: string | null;
   blocks?: any[];
   seoMeta?: any;
   design?: any;
@@ -21,54 +22,75 @@ export interface ApiBlogPost {
   status: string;
   publishedAt: string | null;
   createdAt: string;
+  updatedAt?: string;
 }
 
 function mapBlogPost(post: ApiBlogPost): BlogPost {
-  const date = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("en-US", {
+  const dateSource = post.publishedAt || post.createdAt;
+  const date = dateSource
+    ? new Date(dateSource).toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
       })
-    : new Date(post.createdAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+    : "";
 
-  // Content may be stored as blocks (JSON array) or plain text/JSON-stringified array
-  let paragraphs: string[];
-  let blocks: any[] = [];
-  try {
-    const parsed = JSON.parse(post.content);
-    if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object' && parsed[0].type) {
-      blocks = parsed;
-      paragraphs = parsed
-        .filter((b: any) => b.type === 'heading' || b.type === 'paragraph')
-        .map((b: any) => b.content?.text || '')
-        .filter(Boolean);
-    } else {
-      paragraphs = Array.isArray(parsed) ? parsed : [post.content];
+  const rawBlocks = Array.isArray(post.blocks) ? post.blocks : [];
+  const normalizedBlocks = rawBlocks
+    .slice()
+    .sort((a: any, b: any) => (a?.order ?? 0) - (b?.order ?? 0))
+    .map((b: any, i: number) => ({
+      id: b?.id || `block-${i}`,
+      type: b?.type,
+      order: b?.order ?? i,
+      content: b?.content && typeof b.content === "object" ? b.content : {},
+      meta: b?.meta && typeof b.meta === "object" ? b.meta : {},
+    }));
+
+  let paragraphs: string[] = [];
+  if (normalizedBlocks.length > 0) {
+    paragraphs = normalizedBlocks
+      .filter((b: any) => b.type === "heading" || b.type === "paragraph")
+      .map((b: any) => b.content?.text || "")
+      .filter(Boolean);
+  } else if (post.content) {
+    try {
+      const parsed = JSON.parse(post.content);
+      if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === "object" && parsed[0].type) {
+        paragraphs = parsed
+          .filter((b: any) => b.type === "heading" || b.type === "paragraph")
+          .map((b: any) => b.content?.text || "")
+          .filter(Boolean);
+      } else if (Array.isArray(parsed)) {
+        paragraphs = parsed.map(String).filter(Boolean);
+      } else {
+        paragraphs = [String(parsed)];
+      }
+    } catch {
+      paragraphs = String(post.content).split("\n\n").filter(Boolean);
     }
-  } catch {
-    paragraphs = post.content.split("\n\n").filter(Boolean);
   }
 
-    return {
-      id: post.id,
-      slug: post.slug,
-      image: post.image || "/carousel/1.png",
-      date,
-      title: post.title,
-      summary: post.summary,
-      author: post.author || "Beautcia",
-      content: paragraphs,
-      blocks: blocks.length > 0 ? blocks : undefined,
-      seoMeta: post.seoMeta || undefined,
-      design: post.design || undefined,
-      categories: post.categories || undefined,
-      tags: post.tags || undefined,
-    };
+  return {
+    id: post.id,
+    siteId: post.siteId,
+    slug: post.slug,
+    image: post.image || "",
+    date,
+    title: post.title,
+    summary: post.summary || "",
+    author: post.author || "Beautcia",
+    status: post.status,
+    publishedAt: post.publishedAt,
+    createdAt: post.createdAt,
+    updatedAt: post.updatedAt,
+    content: paragraphs,
+    blocks: normalizedBlocks.length > 0 ? normalizedBlocks : undefined,
+    seoMeta: post.seoMeta || undefined,
+    design: post.design || undefined,
+    categories: Array.isArray(post.categories) ? post.categories : [],
+    tags: Array.isArray(post.tags) ? post.tags : [],
+  } as BlogPost;
 }
 
 /** Fetch blog posts for the current site (server component, ISR cache). */

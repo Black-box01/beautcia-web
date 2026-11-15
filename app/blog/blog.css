@@ -522,3 +522,26 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Blog detail taxonomy/tags */
+.blog-detail-taxonomy, .blog-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 8px;
+}
+.blog-detail-tags { margin-top: 24px; }
+.blog-detail-tags-label { font-size: 14px; color: #6b7280; font-weight: 600; margin-right: 4px; }
+.blog-detail-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.blog-detail-chip-category { background: #f5efe6; color: #8a6b3f; border: 1px solid #e8dcc8; }
+.blog-detail-chip-tag { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+.blog-block-article { width: 100%; }
