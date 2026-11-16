@@ -1,4 +1,18 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3006";
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+const isProduction = process.env.NODE_ENV === "production";
+const isLocalhostApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(
+  configuredApiUrl || ""
+);
+
+// NEXT_PUBLIC_* values are inlined at build time. Never let a production
+// build ship a localhost API URL (for example from a developer's .env.local).
+const API_URL =
+  configuredApiUrl && !(isProduction && isLocalhostApiUrl)
+    ? configuredApiUrl
+    : isProduction
+      ? "https://beautcia-backend.vercel.app"
+      : "http://localhost:3006";
+
 const SITE_ID = process.env.NEXT_PUBLIC_SITE_ID || "main_website";
 
 export async function apiGet<T>(path: string, params?: Record<string, string>): Promise<T | null> {
