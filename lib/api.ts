@@ -10,7 +10,7 @@ const API_URL =
   configuredApiUrl && !(isProduction && isLocalhostApiUrl)
     ? configuredApiUrl
     : isProduction
-      ? "https://beautcia-backend.vercel.app"
+      ? "https://beautcia-api-gateway.blackboxinfo01.workers.dev"
       : "http://localhost:3006";
 
 const SITE_ID = process.env.NEXT_PUBLIC_SITE_ID || "main_website";
